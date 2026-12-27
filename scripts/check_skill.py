@@ -6,7 +6,7 @@ sys.dont_write_bytecode = True
 from preflight import audit_ass
 
 ROOT = Path(__file__).resolve().parents[1]
-REFS = "batch captions delivery dispatch history maintenance motion project reshoot review sound speech story sync".split()
+REFS = "batch captions delivery dispatch history maintenance motion project reshoot review setup sound speech story sync".split()
 
 
 def check(condition, message):
@@ -31,8 +31,8 @@ def validate():
             check("](" + name + ")" in main, "missing in SKILL.md " + name)
         if p.suffix == ".md":
             for url in re.findall(r"\]\(([^)]+)\)", body):
-                if url.startswith(("https://pan.quark.cn/s/", "https://pan.baidu.com/s/")):
-                    continue  # Offline check only. Share availability is not tested.
+                if url.startswith("https://"):
+                    continue  # Offline check only. External availability is not tested.
                 target = (p.parent / url.split("#")[0]).resolve()
                 check(target.is_relative_to(ROOT) and target.is_file(), "link in " + name)
                 links += 1
